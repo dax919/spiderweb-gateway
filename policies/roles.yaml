@@ -1,0 +1,8 @@
+# The "web": what each role may do through the AI assistant.
+roles:
+  backoffice:
+    allowed_tools:
+      - search_knowledge_base
+    limits:
+      max_results: 50
+    forbid_wildcards: true
