@@ -5,3 +5,6 @@
 
 - Standard-Secret entfernen: Gateway soll ohne GATEWAY_JWT_SECRET nicht starten
 - Echtes SSO (OIDC) statt selbst erstellter Tokens
+
+- Freeze dauerhaft speichern (SQLite): Neustart darf niemanden entsperren
+- Tests für rules.py mit pytest

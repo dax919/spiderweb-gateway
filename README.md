@@ -12,7 +12,7 @@ Das Gateway prüft jede AI-Anfrage gegen feste Rollengrenzen und das gewohnte Ve
 [X] Fake-LLM für deterministische Tests
 [X] Gateway als Proxy mit Logging
 [X] Identität per Token
-[] Rollen-Policy und Freeze
+[X] Rollen-Policy und Freeze
 [] SOC-Seite
 [] Fake-Wissensdatenbank
 [] Verhaltens-Baseline pro Person
