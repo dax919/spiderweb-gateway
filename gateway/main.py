@@ -11,11 +11,13 @@ from gateway.freeze import freeze, is_frozen
 from gateway.identity import Employee, get_employee
 from gateway.policy import get_role_policy
 from gateway.rules import check_tool_calls
+from gateway.soc import router as soc_router
 
 UPSTREAM_URL = os.getenv("UPSTREAM_URL", "http://localhost:9000")
 UPSTREAM_API_KEY = os.getenv("UPSTREAM_API_KEY", "fake-key")
 
 app = FastAPI(title="Spiderweb Gateway")
+app.include_router(soc_router)
 
 
 def extract_tool_calls(response_body: dict) -> list[dict]:
@@ -67,7 +69,7 @@ async def chat_completions(
     # 3. Check the LLM's planned actions against the web
     violations = check_tool_calls(role_policy, tool_calls)
     if violations:
-        freeze(employee.employee_id, violations)
+        freeze(employee.employee_id, employee.role, violations)
         log_event(
             "freeze",
             severity="high",
