@@ -1,6 +1,6 @@
 # spiderweb-gateway 🕸️
 
-Ein Sicherheits-Gateway für den AI-Zugang von Bankmitarbeitenden.
+Ein Sicherheits-Gateway für den AI-Zugang von Mitarbeitenden.
 
 **Problem:** Hat ein Angreifer den Laptop eines Mitarbeiters übernommen, kann er dessen
 AI-Assistenten missbrauchen, um über angebundene Wissensdatenbanken daten abzuziehen, ohne tiefer ins Netz einzudringen.
