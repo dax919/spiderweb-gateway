@@ -8,3 +8,7 @@
 
 - Freeze dauerhaft speichern (SQLite): Neustart darf niemanden entsperren
 - Tests für rules.py mit pytest
+
+- Alarm per Webhook (z.B. Teams) bei jedem Freeze
+- Vier-Augen-Prinzip: Freigabe nur durch zweiten Analysten
+- Bestätigter Vorfall: Token des Mitarbeiters im SSO sperren
