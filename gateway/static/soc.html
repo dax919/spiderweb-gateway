@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spiderweb SOC</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #111; color: #eee; }
+  input { width: 60%; padding: .4rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { border-bottom: 1px solid #333; padding: .5rem; text-align: left;
+           vertical-align: top; white-space: pre-line; }
+  .frozen { color: #f5a623; }
+  .incident { color: #ff4d4d; font-weight: bold; }
+  button { margin-right: .3rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>🕸️ Spiderweb SOC</h1>
+<label>SOC-Token: <input id="token" type="password"></label>
+<button id="connect">Verbinden</button>
+<p id="status"></p>
+<table>
+  <thead>
+    <tr><th>Mitarbeiter</th><th>Rolle</th><th>Seit</th><th>Verstösse</th><th>Status</th><th>Aktion</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+let token = "";
+let timer = null;
+const statusEl = document.getElementById("status");
+const rows = document.getElementById("rows");
+
+async function api(method, path) {
+  const res = await fetch(path, { method, headers: { Authorization: "Bearer " + token } });
+  if (!res.ok) throw new Error(res.status + " " + (await res.text()));
+  return res.json();
+}
+
+function cell(text, className) {
+  const td = document.createElement("td");
+  td.textContent = text;  // never innerHTML: violations contain LLM output
+  if (className) td.className = className;
+  return td;
+}
+
+function actionButton(label, path) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = () =>
+    api("POST", path).then(load).catch(e => statusEl.textContent = "Fehler: " + e.message);
+  return button;
+}
+
+async function load() {
+  try {
+    const freezes = await api("GET", "/soc/freezes");
+    rows.replaceChildren();
+    for (const f of freezes) {
+      const tr = document.createElement("tr");
+      tr.append(
+        cell(f.employee_id), cell(f.role), cell(f.since),
+        cell(f.violations.join("\n")), cell(f.status, f.status)
+      );
+      const actions = document.createElement("td");
+      if (f.status === "frozen") {
+        const id = encodeURIComponent(f.employee_id);
+        actions.append(
+          actionButton("Freigeben", `/soc/freezes/${id}/release`),
+          actionButton("Vorfall bestätigen", `/soc/freezes/${id}/confirm`)
+        );
+      }
+      tr.append(actions);
+      rows.append(tr);
+    }
+    statusEl.textContent =
+      `${freezes.length} eingefroren · aktualisiert ${new Date().toLocaleTimeString()}`;
+  } catch (e) {
+    statusEl.textContent = "Fehler: " + e.message;
+  }
+}
+
+document.getElementById("connect").onclick = () => {
+  token = document.getElementById("token").value.trim();
+  clearInterval(timer);
+  load();
+  timer = setInterval(load, 5000);
+};
+</script>
+</body>
+</html>
