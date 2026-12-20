@@ -3,6 +3,9 @@ roles:
   backoffice:
     allowed_tools:
       - search_knowledge_base
+    allowed_classifications:
+      - intern
+      - vertraulich  
     limits:
       max_results: 50
     forbid_wildcards: true
