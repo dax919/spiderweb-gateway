@@ -12,11 +12,13 @@ from gateway.identity import Employee, get_employee
 from gateway.policy import get_role_policy
 from gateway.rules import check_tool_calls
 from gateway.soc import router as soc_router
+from gateway.kb import router as kb_router
 
 UPSTREAM_URL = os.getenv("UPSTREAM_URL", "http://localhost:9000")
 UPSTREAM_API_KEY = os.getenv("UPSTREAM_API_KEY", "fake-key")
 
 app = FastAPI(title="Spiderweb Gateway")
+app.include_router(kb_router)
 app.include_router(soc_router)
 
 
