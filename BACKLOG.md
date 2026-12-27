@@ -12,3 +12,6 @@
 - Alarm per Webhook (z.B. Teams) bei jedem Freeze
 - Vier-Augen-Prinzip: Freigabe nur durch zweiten Analysten
 - Bestätigter Vorfall: Token des Mitarbeiters im SSO sperren
+
+- Wissensdatenbank im Netzwerk nur fürs Gateway erreichbar machen (Docker-Netz/Firewall); aktuell ist Port 9100 direkt erreichbar
+- Gemeinsame Zugangsprüfung (Freeze, Rolle) aus main.py und kb.py in ein Modul auslagern
